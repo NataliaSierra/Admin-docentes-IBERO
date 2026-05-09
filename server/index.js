@@ -51,7 +51,7 @@ app.get('/docentes/:id', (req, res) => {
 app.post('/docentes', (req, res) => {
     const { nombre, correo, telefono, titulo, area_academica, dedicacion, anios_experiencia } = req.body;
 
-    if (!nombre?.trim() || !correo?.trim() || !telefono?.trim() || !titulo?.trim() || !area_academica?.trim(), !dedicacion.trim() || !anios_experiencia?.trim()) {
+    if (!nombre?.trim() || !correo?.trim() || !telefono?.trim() || !titulo?.trim() || !area_academica?.trim() || !dedicacion?.trim() || !anios_experiencia) {
 
         return res.status(400).json({ error: 'todos los campos son requerdios' });
     }
@@ -62,7 +62,7 @@ app.post('/docentes', (req, res) => {
         return res.status(400).json({ error: 'anios de experiencia invalidos' });
     }
 
-    const sql = 'INSERT INTO docentes (nombre, correo, telefono, titulo, area_academica, dedicacion, anios_experiencia) VALUES (?,?,?,?,?,?)';
+    const sql = 'INSERT INTO docentes (nombre, correo, telefono, titulo, area_academica, dedicacion, anios_experiencia) VALUES (?,?,?,?,?,?,?)';
 
     db.query(sql, [nombre.trim(), correo.trim(), telefono.trim(), titulo.trim(), area_academica.trim(), dedicacion.trim(), anios], (err, result) => {
         if (err) {
@@ -87,7 +87,7 @@ app.put('/docentes/:id', (req, res) => {
     const { id } = req.params;
     const { nombre, correo, telefono, titulo, area_academica, dedicacion, anios_experiencia } = req.body;
 
-    if (!nombre?.trim() || !correo?.trim() || !telefono?.trim() || !titulo?.trim() || !area_academica?.trim(), !dedicacion.trim() || !anios_experiencia?.trim()) {
+    if (!nombre?.trim() || !correo?.trim() || !telefono?.trim() || !titulo?.trim() || !area_academica?.trim() || !dedicacion?.trim() || !anios_experiencia) {
 
         return res.status(400).json({ error: 'todos los campos son requerdios' });
     }
